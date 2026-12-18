@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../services/api';
+import { passwordLogin } from '../services/passwordLogin';
 import meowLogo from '../assets/meow-logo.jpg';
 
 export function LoginPage() {
@@ -12,12 +13,12 @@ export function LoginPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (!supabase) return setError('Supabase Auth is not configured.');
+    if (loading) return;
     setLoading(true);
     setError('');
-    const { error: err } = await supabase.auth.signInWithPassword({ email, password });
+    const err = await passwordLogin(supabase, email, password);
     setLoading(false);
-    if (err) setError(err.message);
+    if (err) setError(err);
     else navigate('/dashboard');
   }
 
@@ -56,9 +57,9 @@ export function RegisterPage() {
     setLoading(true);
     setError('');
     const { error: err } = await supabase.auth.signUp({
-      email,
+      email: email.trim(),
       password,
-      options: { data: { full_name: fullName } },
+      options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin + '/dashboard' },
     });
     setLoading(false);
     if (err) setError(err.message);
@@ -93,10 +94,10 @@ export function ForgotPasswordPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     if (!supabase) return setMsg('Supabase Auth is not configured.');
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo: `${window.location.origin}/reset-password`,
     });
-    setMsg(error ? error.message : 'Password reset link sent to your email.');
+    setMsg(error ? error.message : 'If this email has an account, check your inbox for the reset link.');
   }
   return (
     <div className="max-w-md mx-auto px-4 py-16">

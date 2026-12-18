@@ -5,6 +5,8 @@ import { LayoutDashboard, ShoppingBag, Gamepad2, Package, Users, CreditCard, Key
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { api, supabase, localAdminEnabled } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
+import { Link } from 'react-router-dom';
+import { passwordLogin } from '../services/passwordLogin';
 import meowLogo from '../assets/meow-logo.jpg';
 
 const SIDEBAR_ITEMS = [
@@ -176,6 +178,7 @@ export default function AdminDashboard() {
 
   async function handleAdminLogin(e) {
     e.preventDefault();
+    if (loggingIn || authLoading || user) return;
     setLoggingIn(true);
     setLoginError('');
     if (localAdminEnabled && import.meta.env.VITE_LOCAL_ADMIN_EMAIL && email === import.meta.env.VITE_LOCAL_ADMIN_EMAIL && password === import.meta.env.VITE_LOCAL_ADMIN_PASSWORD) {
@@ -184,14 +187,10 @@ export default function AdminDashboard() {
       setLoggingIn(false);
       return;
     }
-    if (!supabase) {
-      setLoginError('Invalid admin email or password.');
-      setLoggingIn(false);
-      return;
-    }
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const error = await passwordLogin(supabase, email, password);
     setLoggingIn(false);
-    if (error) setLoginError(error.message);
+    setPassword('');
+    setLoginError(error);
   }
 
   function handleLogout() {
@@ -211,15 +210,24 @@ export default function AdminDashboard() {
             </h1>
             <p className="text-xs text-slate-500">Sign in with your MEOW STORE Administrator account</p>
           </div>
-          {user && !authLoading && !isAuthenticated && <p role="alert" className="text-sm text-red-700">
-            This account has no admin role. <button type="button" className="underline" onClick={handleLogout}>Sign out</button>
-          </p>}
-          {loginError && <p className="text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl">{loginError}</p>}
-          <input type="email" required placeholder="Admin Email" value={email} onChange={(e) => setEmail(e.target.value)} className="input-kawaii" />
-          <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="input-kawaii" />
-          <button type="submit" disabled={loggingIn} className="btn-neon w-full">
-            {loggingIn ? 'Signing in...' : 'Login to Admin Dashboard'}
-          </button>
+          {authLoading ? <p role="status">Checking account access...</p> : user ? (
+            <p role="alert" className="text-sm text-red-700">
+              {profile ? 'This account has no admin role. Ask the store owner for access.' : 'Could not verify your account permissions. Refresh the page to retry.'}
+              {' '}<button type="button" className="underline" onClick={handleLogout}>Sign out</button>
+            </p>
+          ) : <div className="space-y-4">
+            {loginError && <p role="alert" className="text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl">{loginError}</p>}
+            <input type="email" required placeholder="Admin Email" value={email} onChange={(e) => setEmail(e.target.value)} className="input-kawaii" />
+            <input type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="input-kawaii" />
+            <button type="submit" disabled={loggingIn} className="btn-neon w-full">
+              {loggingIn ? 'Signing in...' : 'Login to Admin Dashboard'}
+            </button>
+            <div className="flex justify-between text-sm text-blue-700">
+              <Link to="/forgot-password">Forgot password?</Link>
+              <Link to="/register">Create account</Link>
+            </div>
+            <p className="text-xs text-slate-600">New accounts start as customers. The store owner must grant admin access separately.</p>
+          </div>}
         </form>
       </div>
     );

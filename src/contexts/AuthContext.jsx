@@ -14,10 +14,13 @@ export function AuthProvider({ children }) {
       return;
     }
 
+    let currentId;
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
       setProfile(previous => previous?.id === session?.user?.id ? previous : null);
-      if (!session?.user) setLoading(false);
+      const nextId = session?.user?.id;
+      if (!nextId || nextId !== currentId) setLoading(Boolean(nextId));
+      currentId = nextId;
     });
     return () => listener.subscription.unsubscribe();
   }, []);
