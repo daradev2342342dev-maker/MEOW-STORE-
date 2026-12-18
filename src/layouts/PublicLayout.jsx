@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import TelegramSupport from '../TelegramSupport';
 import { Link, Outlet, useNavigate } from 'react-router-dom';
-import { Search, User, LogOut, Menu, X, Sparkles, ShieldCheck, Send } from 'lucide-react';
+import { Search, User, LogOut, Menu, X, Sparkles, ShieldCheck, Send } from '../icons';
 import meowLogo from '../assets/meow-logo.jpg';
 import { useAuth } from '../contexts/AuthContext';
 

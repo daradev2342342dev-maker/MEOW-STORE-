@@ -1,7 +1,7 @@
 import PackageIcon from '../PackageIcon';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { CheckCircle2, Sparkles, Tag, ShieldCheck, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Sparkles, Tag, ShieldCheck, AlertCircle } from '../icons';
 import { api, getCatalog } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 import meowMascot from '../assets/meow-mascot.jpg';

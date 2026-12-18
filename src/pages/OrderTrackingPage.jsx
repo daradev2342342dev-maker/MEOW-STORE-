@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Search, PackageCheck, Clock } from 'lucide-react';
+import { Search, PackageCheck, Clock } from '../icons';
 import { api } from '../services/api';
 
 export default function OrderTrackingPage() {

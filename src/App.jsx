@@ -8,8 +8,10 @@ import GameTopUpPage from './pages/GameTopUpPage';
 import OrderTrackingPage from './pages/OrderTrackingPage';
 import { LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage } from './pages/AuthPages';
 import { PromotionsPage, PaymentPage, PaymentResultPage, ContactPage, StaticInfoPage, NotFoundPage } from './pages/InfoPages';
-import CustomerDashboard from './customer/CustomerDashboard';
-import AdminDashboard from './admin/AdminDashboard';
+import { lazy, Suspense } from 'react';
+
+const CustomerDashboard = lazy(() => import('./customer/CustomerDashboard'));
+const AdminDashboard = lazy(() => import('./admin/AdminDashboard'));
 
 export default function App() {
   return (
@@ -36,10 +38,18 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
-            <Route path="/dashboard/*" element={<CustomerDashboard />} />
+            <Route path="/dashboard/*" element={
+              <Suspense fallback={<p role="status">Loading dashboard...</p>}>
+                <CustomerDashboard />
+              </Suspense>
+            } />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
-          <Route path="/admin/*" element={<AdminDashboard />} />
+          <Route path="/admin/*" element={
+            <Suspense fallback={<p role="status">Loading dashboard...</p>}>
+              <AdminDashboard />
+            </Suspense>
+          } />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

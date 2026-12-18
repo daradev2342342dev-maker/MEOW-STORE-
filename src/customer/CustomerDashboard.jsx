@@ -1,6 +1,6 @@
 import { Link, Navigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { User, ShoppingBag, Bell, Shield, LifeBuoy } from 'lucide-react';
+import { User, ShoppingBag, Bell, Shield, LifeBuoy } from '../icons';
 import { api } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 

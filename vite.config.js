@@ -50,6 +50,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: { reportCompressedSize: false, rollupOptions: { maxParallelFileOps: 32 } },
     define: Object.fromEntries(Object.entries(settings).map(([name, value]) =>
       ['import.meta.env.' + name, JSON.stringify(value)])),
     server: {

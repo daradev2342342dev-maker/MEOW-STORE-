@@ -1,7 +1,7 @@
 import PackageIcon from '../PackageIcon';
 import PackageEditor, { DeliveryOptions } from './PackageEditor';
 import { useEffect, useState } from 'react';
-import { LayoutDashboard, ShoppingBag, Gamepad2, Package, Users, CreditCard, Key, Tag, Settings, FileText, Lock, LogOut } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Gamepad2, Package, Users, CreditCard, Key, Tag, Settings, FileText, Lock, LogOut } from '../icons';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { api, supabase, localAdminEnabled } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import TelegramSupport from '../TelegramSupport';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
-import { Download, QrCode, AlertTriangle, Send } from 'lucide-react';
+import { Download, QrCode, AlertTriangle, Send } from '../icons';
 import { api, getCatalog } from '../services/api';
 
 export function PromotionsPage() {

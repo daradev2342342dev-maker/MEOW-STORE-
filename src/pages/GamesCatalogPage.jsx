@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Search } from '../icons';
 import { getCatalog } from '../services/api';
 import meowMascot from '../assets/meow-mascot.jpg';
 

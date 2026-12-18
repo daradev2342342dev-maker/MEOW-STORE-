@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, ShieldCheck, Zap, Headphones, ArrowRight, Star, CreditCard, QrCode } from 'lucide-react';
+import { Sparkles, ShieldCheck, Zap, Headphones, ArrowRight, Star, CreditCard, QrCode } from '../icons';
 import meowBanner from '../assets/meow-banner.jpg';
 import meowMascot from '../assets/meow-mascot.jpg';
 import { getCatalog } from '../services/api';
