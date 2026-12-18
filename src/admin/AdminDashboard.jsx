@@ -5,7 +5,6 @@ import { LayoutDashboard, ShoppingBag, Gamepad2, Package, Users, CreditCard, Key
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { api, supabase, localAdminEnabled } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
-import { Link } from 'react-router-dom';
 import { passwordLogin } from '../services/passwordLogin';
 import meowLogo from '../assets/meow-logo.jpg';
 
@@ -222,11 +221,6 @@ export default function AdminDashboard() {
             <button type="submit" disabled={loggingIn} className="btn-neon w-full">
               {loggingIn ? 'Signing in...' : 'Login to Admin Dashboard'}
             </button>
-            <div className="flex justify-between text-sm text-blue-700">
-              <Link to="/forgot-password">Forgot password?</Link>
-              <Link to="/register">Create account</Link>
-            </div>
-            <p className="text-xs text-slate-600">New accounts start as customers. The store owner must grant admin access separately.</p>
           </div>}
         </form>
       </div>
